@@ -21,9 +21,22 @@ Requires Python 3.9+ and Git; GitHub CLI is optional for checking existing publi
 python3 scripts/badges.py --repo /path/to/project --mode dry-run
 python3 scripts/badges.py --repo /path/to/project --mode write
 python3 scripts/badges.py --repo /path/to/project --mode check
-python3 scripts/audit.py --repo /path/to/project
+python3 scripts/audit.py --repo /path/to/project --format text
+python3 scripts/audit.py --repo /path/to/project --check --format json
 python3 -m unittest discover -s tests -v
 ```
+
+Audits emit JSON by default, reporting `status`, `missing`, `exceptions`, and `errors` per repository. Use `--format text` for readable output and `--check` for a failing exit code on any violation or invalid policy. The opt-in `.madmallard-standards.json` policy is local to each repository:
+
+```json
+{
+  "version": 1,
+  "ignore_missing": ["RELEASES.md"],
+  "reason": "Release notes are maintained in the parent monorepo"
+}
+```
+
+Only required documentation filenames may be exempted. A nonempty justification is mandatory. Invalid policies fail closed and reported exemptions remain visible. No exceptions change badge validation or application code.
 
 For multiple projects, repeat `--repo`. No changes are made in dry-run or check mode. A write changes only the README between bounded badge markers, or inserts a new block after its first H1. Back up changes and review the diff before committing. The generator never copies whole application README files from this template.
 
