@@ -97,6 +97,55 @@ def detected(root: Path) -> list[str]:
         if re.search(pattern, configs): found.add(name)
     return sorted(found)
 
+# Only display package versions backed by a committed npm lockfile.
+# These are resolution versions, NOT claims about a running deployment.
+NPM_PACKAGES = {
+    "next": "Next.js",
+    "react": "React",
+    "vue": "Vue",
+    "svelte": "Svelte",
+    "typescript": "TypeScript",
+}
+
+
+def locked_versions(root: Path) -> dict[str, str]:
+    """Exact npm resolutions in package-lock v2/v3, never manifest ranges."""
+    try:
+        manifest = json.loads(read(root / "package.json"))
+        lock = json.loads(read(root / "package-lock.json"))
+    except (ValueError, TypeError):
+        return {}
+    if not isinstance(manifest, dict) or not isinstance(lock, dict):
+        return {}
+    if lock.get("lockfileVersion") not in (2, 3):
+        return {}
+    packages = lock.get("packages")
+    if not isinstance(packages, dict) or not isinstance(packages.get(""), dict):
+        return {}
+    root_lock = packages[""]
+    results: dict[str, str] = {}
+    for package, label in NPM_PACKAGES.items():
+        requested = next(
+            (value for kind in ("dependencies", "devDependencies")
+             for value in [manifest.get(kind, {}).get(package)]
+             if isinstance(manifest.get(kind), dict) and isinstance(value, str)),
+            None,
+        )
+        declared = next(
+            (value for kind in ("dependencies", "devDependencies")
+             for value in [root_lock.get(kind, {}).get(package)]
+             if isinstance(root_lock.get(kind), dict) and isinstance(value, str)),
+            None,
+        )
+        resolution = packages.get("node_modules/" + package)
+        if not requested or requested != declared or not isinstance(resolution, dict):
+            continue
+        version = resolution.get("version")
+        if isinstance(version, str) and re.fullmatch(r"\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?", version):
+            results[label] = version
+    return results
+
+
 def shield(label: str, color: str, logo: str) -> str:
     path = quote(label, safe="").replace("-", "--")
     return f"{BADGE}{path}-{color}?logo={logo}&logoColor=white"
@@ -109,9 +158,11 @@ def generate(root: Path) -> str:
     slug = repository(root)
     lines: list[str] = []
     first = []
+    versions = locked_versions(root)
     for name in detected(root):
         label, color, logo = TECH[name]
-        first.append(f"![{name}]({shield(label, color, logo)})")
+        shown = f"{label} {versions[name]} (locked)" if name in versions else label
+        first.append(f"![{shown}]({shield(shown, color, logo)})")
     if first: lines.append(" ".join(first))
     second = []
     if slug:
