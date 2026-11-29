@@ -20,7 +20,7 @@ Sprints are planned sequentially; dates and scope are adjusted when contributors
 
 **Goal:** Increase detection accuracy with fixture-backed language/framework/database detection, structured reporting, improved version verification, and a schema for policy exceptions.
 
-**Progress:** Expanded fixture-backed framework/deployment detection and guarded against placeholder license claims. Structured reports and validated policy exceptions now implemented; remaining work: version verification and release/license coverage.
+**Progress:** Expanded fixture-backed framework/deployment detection and guarded against placeholder license claims. Structured reports and validated policy exceptions now implemented; lockfile-backed npm version badge detection implemented; remaining work: release/license coverage and further version evidence.
 
 **Acceptance:** More representative fixture tests with zero fabricated status/version/license claims; check mode identifies drift without editing.
 
