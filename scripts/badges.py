@@ -141,7 +141,7 @@ def locked_versions(root: Path) -> dict[str, str]:
         if not requested or requested != declared or not isinstance(resolution, dict):
             continue
         version = resolution.get("version")
-        if isinstance(version, str) and re.fullmatch(r"\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?", version):
+        if isinstance(version, str) and re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", version):
             results[label] = version
     return results
 
