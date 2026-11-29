@@ -126,15 +126,15 @@ def locked_versions(root: Path) -> dict[str, str]:
     results: dict[str, str] = {}
     for package, label in NPM_PACKAGES.items():
         requested = next(
-            (value for kind in ("dependencies", "devDependencies")
-             for value in [manifest.get(kind, {}).get(package)]
-             if isinstance(manifest.get(kind), dict) and isinstance(value, str)),
+            (deps[package] for kind in ("dependencies", "devDependencies")
+             for deps in [manifest.get(kind)]
+             if isinstance(deps, dict) and isinstance(deps.get(package), str)),
             None,
         )
         declared = next(
-            (value for kind in ("dependencies", "devDependencies")
-             for value in [root_lock.get(kind, {}).get(package)]
-             if isinstance(root_lock.get(kind), dict) and isinstance(value, str)),
+            (deps[package] for kind in ("dependencies", "devDependencies")
+             for deps in [root_lock.get(kind)]
+             if isinstance(deps, dict) and isinstance(deps.get(package), str)),
             None,
         )
         resolution = packages.get("node_modules/" + package)
