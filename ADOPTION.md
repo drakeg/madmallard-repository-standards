@@ -22,3 +22,7 @@ Open a PR, let the existing CI run, and request review. Repeat each command with
 ## Central validation
 
 Sprint 0 validation runs in this template repository with read-only access. Centralized reusable workflows for adopters are planned for Sprint 3; GitHub supports `workflow_call` workflows, but consuming repositories must opt in with a pinned revision and minimally scoped token permissions. Do not point consuming repositories at mutable `main` for security-sensitive reusable automation.
+
+## Independent deployment and customer branding adoption
+
+Copy or merge [DEPLOYMENT_PORTABILITY.md](DEPLOYMENT_PORTABILITY.md) and the corresponding agent/contributor/release guidance into each adopter. Audit all infrastructure, service adapters, deployment configuration, data ownership, install/upgrade/recovery docs and rendered UI branding. Add actionable gaps to its prioritized backlog with acceptance criteria; prioritize hardwired credentials, developer-owned dependencies, data-loss risks and header branding. Keep existing working deployment paths and customer data intact. Template creation is not automatic synchronization; existing repositories require individual reviewable adoption PRs. CI document audits alone do not establish runtime portability.
