@@ -2,7 +2,7 @@
 
 Scope: this repository and voluntary adopters only. Preserve application architecture, credentials, deployment constraints, product-specific instructions, and any stricter security or quality rules. Project-level requirements take precedence where appropriate; escalate material conflicts for review.
 
-1. Read README, SPRINTS, BACKLOG, CONTRIBUTING, RELEASES, SECURITY and existing workflow definitions before editing.
+1. Read README, SPRINTS, BACKLOG, CONTRIBUTING, RELEASES, SECURITY, DEPLOYMENT_PORTABILITY and existing workflow definitions before editing.
 2. Associate ordinary changes with a planned sprint issue or prioritized backlog item. Break/fix changes may be expedited, then documented.
 3. Use feature branches and pull requests; document changes, tests, risk and rollback. Formal review approval is optional by default; owners may merge directly when GitHub permits it. Never silently merge or deploy to another project.
 4. Keep the standard README badges directly beneath the first project H1. Inspect configuration, lockfiles, workflows, releases, licenses and infrastructure **before claiming** a technology or status.
@@ -27,3 +27,7 @@ Scope: this repository and voluntary adopters only. Preserve application archite
 ## First-deployment account setup
 
 Every application with authentication must provide a documented, usable first-run administrator setup workflow. On a fresh installation, guide the operator to create their own initial administrator account before normal login. Require a trusted installation context or one-time bootstrap authorization; never expose unrestricted administrator registration on a public endpoint. Use database-backed authentication and framework password hashing and validation. Close bootstrap registration atomically after successful setup, including concurrent requests; never promote subsequent registrants automatically. Preserve existing accounts and data on upgrades and restarts. Do not ship default credentials or log passwords. Document administrator recovery and test fresh installation, successful setup, repeat/concurrent attempts, existing installations, and normal login. Include these acceptance criteria in the MVP deployment checklist.
+
+## Mandatory independent deployment and identity
+
+Apply [DEPLOYMENT_PORTABILITY.md](DEPLOYMENT_PORTABILITY.md) to all project decisions, not just databases. Build portable, configurable products that independent operators can install, operate and recover without the owner's accounts. Do not hardwire test infrastructure. Remove Mad Mallard branding from all application headers; use neutral or customer-configured identity and a factual developer/license footer or appropriate About/legal panel. Include adoption gaps and verified compatibility evidence in each relevant PR, sprint and release gate. If a platform or provider is blocked, continue unrelated authorized work.
