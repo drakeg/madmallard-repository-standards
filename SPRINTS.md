@@ -35,3 +35,11 @@ Sprints are planned sequentially; dates and scope are adjusted when contributors
 **Goal:** Add version-pinned reusable workflow examples, safe caller configuration, SemVer validation and changelog automation.
 
 **Acceptance:** Caller samples pass GitHub validation and permissions tests; no automatic release without verified criteria.
+
+## Expedited standards increment — Independent deployment and identity
+
+**Goal:** Make operator independence and customer-facing branding mandatory across adopted projects.
+
+**Progress:** Policy, adoption guidance and release/PR checklist proposed in this PR. Existing-project audits and automated evidence tooling remain separate work.
+
+**Acceptance:** Canonical policy linked from README, AGENTS, CONTRIBUTING, ADOPTION and RELEASES; prioritized adoption backlog; explicit coverage of infrastructure, all external integrations, credentials, clean installs, data recovery, tested support and footer-only developer attribution. Standards CI must pass before merge.
