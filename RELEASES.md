@@ -7,3 +7,7 @@ Initial stable `v1.0.0` requires maintainer acceptance of the CLI contract, vali
 **Release checklist:** reviewed changes, green required tests, no exposed secrets, verified README badges, updated roadmap/backlog, release notes with migration/compatibility guidance, and signed-off version/tag selection. Publish a GitHub release tied to the version tag. Reverts and security fixes may justify an expedited PATCH. Breaking behavior must state migration steps and target the next MAJOR version.
 
 Prefer Conventional Commits to clarify changes, but manually verify impact before choosing a release version; no workflow assumes commit prefixes are sufficient evidence of compatibility.
+
+## Independent deployment release gate
+
+Apply the [portability and customer branding acceptance checklist](DEPLOYMENT_PORTABILITY.md#release-and-pr-acceptance-checklist) before pilot/production releases. Publish supported configurations and actual verification evidence, migration and rollback requirements, operator-owned backup/restore instructions and any known limits. Verify neutral/customer headers and actual license/developer footer attribution. Do not advertise untested compatibility or ship unresolved applicable critical portability defects. For the standards toolkit itself, validate documentation consistency and adoption guidance; application runtime checks apply to adopter products.
