@@ -24,3 +24,7 @@ Accessibility: documentation should use informative headings, descriptive links,
 ## Continuing work and commercialization
 
 A lack of paying customers, interviews, pricing evidence, market validation, or external outreach is **not a reason to stop development**. Contributors may build-first and pursue personal, open-source, experimental, or commercial goals. Sales/customer discovery can be tracked separately without blocking ready engineering tasks. After each Sprint or PR, continue with the next authorized ready backlog item in the active session. If outreach requires authorization, defer outreach only; continue implementation, testing, fixes, and documentation. Do not invent traction or imply unattended execution outside active sessions.
+
+## Portability and branding acceptance
+
+Follow [DEPLOYMENT_PORTABILITY.md](DEPLOYMENT_PORTABILITY.md). Relevant PRs must identify supported deployment/database/integration options, operator configuration and secret handling, compatibility and migration effects, clean installation and recovery evidence, customer branding and footer attribution. Record inapplicable checks and outstanding gaps; do not claim unverified support. Preserve existing data and avoid mandatory developer-owned services.
