@@ -57,3 +57,7 @@ Current delivery scope is tracked in [SPRINTS.md](SPRINTS.md) and [BACKLOG.md](B
 ## First-deployment account setup
 
 Every application with authentication must provide a documented, usable first-run administrator setup workflow. On a fresh installation, guide the operator to create their own initial administrator account before normal login. Require a trusted installation context or one-time bootstrap authorization; never expose unrestricted administrator registration on a public endpoint. Use database-backed authentication and framework password hashing and validation. Close bootstrap registration atomically after successful setup, including concurrent requests; never promote subsequent registrants automatically. Preserve existing accounts and data on upgrades and restarts. Do not ship default credentials or log passwords. Document administrator recovery and test fresh installation, successful setup, repeat/concurrent attempts, existing installations, and normal login. Include these acceptance criteria in the MVP deployment checklist.
+
+## Independent deployment and customer branding
+
+Every project must follow [DEPLOYMENT_PORTABILITY.md](DEPLOYMENT_PORTABILITY.md): independent installation, operator-selected supported infrastructure and integrations, portable configuration and data, and customer-controlled identity. Mad Mallard Solutions attribution belongs in a modest license/developer footer (or About/legal panel when appropriate), never in application headers. Verify supported deployment claims and track gaps before release.
