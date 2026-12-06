@@ -10,6 +10,9 @@
 | P1 | Verify release metadata and license detection across naming variants | Sprint 1 | Planned |
 | P1 | PR-only adoption bot with repo allowlist and minimum permissions | Sprint 2 | Planned |
 | P1 | Central reusable GitHub Actions workflow and caller examples | Sprint 3 | Planned |
+| P0 | Independent deployment, configuration and customer branding policy | Expedited standards increment | Proposed in PR |
+| P0 | Audit and incrementally remediate portability/branding gaps in existing projects | Sprint 2 | Planned; separate adopter PRs |
+| P1 | Evidence-based portability checklist automation (no inferred runtime support) | Sprint 3 | Planned |
 | P2 | JSON/SARIF output and GitHub annotations | Future | Backlog |
 | P2 | Release/changelog automation with SemVer guardrails | Sprint 3 | Planned |
 | P2 | Additional framework and deployment detectors | Future | Backlog |
