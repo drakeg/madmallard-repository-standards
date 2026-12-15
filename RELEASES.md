@@ -11,3 +11,5 @@ Prefer Conventional Commits to clarify changes, but manually verify impact befor
 ## Independent deployment release gate
 
 Apply the [portability and customer branding acceptance checklist](DEPLOYMENT_PORTABILITY.md#release-and-pr-acceptance-checklist) before pilot/production releases. Publish supported configurations and actual verification evidence, migration and rollback requirements, operator-owned backup/restore instructions and any known limits. Verify neutral/customer headers and actual license/developer footer attribution. Do not advertise untested compatibility or ship unresolved applicable critical portability defects. For the standards toolkit itself, validate documentation consistency and adoption guidance; application runtime checks apply to adopter products.
+
+Unreleased: prohibit application setup tokens and manual CLI owner bootstrap as prerequisites for browser onboarding.
