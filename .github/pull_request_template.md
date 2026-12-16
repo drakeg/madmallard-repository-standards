@@ -12,3 +12,9 @@ Summarize behavior, documentation and migration implications.
 
 ## Risk and rollback
 Explain potential impact and how to revert.
+
+## Pre-merge code review
+- [ ] Final diff reviewed; verified blocking findings resolved and tests/review repeated
+- Reviewed head SHA:
+- Review tool/mode (or documented fallback):
+- Findings, disposition and limitations:
