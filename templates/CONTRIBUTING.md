@@ -24,3 +24,7 @@ Accessibility: documentation should use informative headings, descriptive links,
 ## Continuing work and commercialization
 
 A lack of paying customers, interviews, pricing evidence, market validation, or external outreach is **not a reason to stop development**. Contributors may build-first and pursue personal, open-source, experimental, or commercial goals. Sales/customer discovery can be tracked separately without blocking ready engineering tasks. After each Sprint or PR, continue with the next authorized ready backlog item in the active session. If outreach requires authorization, defer outreach only; continue implementation, testing, fixes, and documentation. Do not invent traction or imply unattended execution outside active sessions.
+
+## Mandatory pre-merge code review
+
+Run OpenCodeReview delegation against the final PR diff after tests; inspect actual changes, callers and applicable rules. Fix verified security/correctness defects and rerun tests and review. Style findings are non-blocking. Record reviewed SHA, findings, disposition and limitations in the PR. If OCR is unavailable, document an equivalent manual/agent review; never claim an unperformed review. Preserve required CI and branch protections. See the [central review policy](https://github.com/drakeg/madmallard-repository-standards/blob/main/CODE_REVIEW.md).

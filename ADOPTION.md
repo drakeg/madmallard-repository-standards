@@ -26,3 +26,7 @@ Sprint 0 validation runs in this template repository with read-only access. Cent
 ## Independent deployment and customer branding adoption
 
 Copy or merge [DEPLOYMENT_PORTABILITY.md](DEPLOYMENT_PORTABILITY.md) and the corresponding agent/contributor/release guidance into each adopter. Audit all infrastructure, service adapters, deployment configuration, data ownership, install/upgrade/recovery docs and rendered UI branding. Add actionable gaps to its prioritized backlog with acceptance criteria; prioritize hardwired credentials, developer-owned dependencies, data-loss risks and header branding. Keep existing working deployment paths and customer data intact. Template creation is not automatic synchronization; existing repositories require individual reviewable adoption PRs. CI document audits alone do not establish runtime portability.
+
+## Code review adoption
+
+Merge [CODE_REVIEW.md](CODE_REVIEW.md) guidance into adopter AGENTS.md and PR templates through separate PRs; preserve existing CI and review protections.

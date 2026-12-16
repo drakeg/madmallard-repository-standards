@@ -45,3 +45,7 @@ Sprints are planned sequentially; dates and scope are adjusted when contributors
 **Acceptance:** Canonical policy linked from README, AGENTS, CONTRIBUTING, ADOPTION and RELEASES; prioritized adoption backlog; explicit coverage of infrastructure, all external integrations, credentials, clean installs, data recovery, tested support and footer-only developer attribution. Standards CI must pass before merge.
 
 First-run owner standard: automatic browser onboarding with no operator-entered bootstrap token; require private or existing platform-protected installation access until claimed.
+
+## Expedited increment — OpenCodeReview
+
+Goal: standardize pre-merge review without new paid dependencies. Acceptance: policy, agent templates, PR evidence and documented fallback; existing CI remains intact. Existing-repository rollout is separate.
