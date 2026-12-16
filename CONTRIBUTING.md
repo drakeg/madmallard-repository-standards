@@ -28,3 +28,7 @@ A lack of paying customers, interviews, pricing evidence, market validation, or 
 ## Portability and branding acceptance
 
 Follow [DEPLOYMENT_PORTABILITY.md](DEPLOYMENT_PORTABILITY.md). Relevant PRs must identify supported deployment/database/integration options, operator configuration and secret handling, compatibility and migration effects, clean installation and recovery evidence, customer branding and footer attribution. Record inapplicable checks and outstanding gaps; do not claim unverified support. Preserve existing data and avoid mandatory developer-owned services.
+
+## Mandatory pre-merge code review
+
+Run OpenCodeReview delegation against the final PR diff after tests; inspect actual changes, callers and applicable rules. Fix verified security/correctness defects and rerun tests and review. Style findings are non-blocking. Record reviewed SHA, findings, disposition and limitations in the PR. If OCR is unavailable, document an equivalent manual/agent review; never claim an unperformed review. Preserve required CI and branch protections. See the [central review policy](https://github.com/drakeg/madmallard-repository-standards/blob/main/CODE_REVIEW.md).
