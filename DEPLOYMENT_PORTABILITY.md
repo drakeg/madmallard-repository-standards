@@ -34,6 +34,16 @@ Every Mad Mallard project must be designed so an independent operator can obtain
 - Standard visible developer attribution belongs in a modest footer (or an About/legal panel for non-web products without footers), e.g. **Developed by Mad Mallard Solutions · MIT License**. Substitute the actual verified license and link to license text when possible. Keep attribution factual, unobtrusive and distinct from the customer's identity. Preserve all copyright notices, license files and mandatory upstream notices; do not impose restrictions beyond the actual license. Repository names, source copyright notices and development documentation may retain Mad Mallard naming. No forced external tracking or marketing links.
 - Customer branding configuration must not change authorization boundaries or expose secrets. Test default branding, custom branding and missing/invalid assets across applicable surfaces. Where an output has a footer, use the same restrained attribution convention subject to space, accessibility and applicable licensing.
 
+## Mandatory Django administration appearance
+
+For every Django web application that uses Django admin, a cohesive administration interface is a Sprint 0 acceptance requirement, not optional polish.
+
+- Extend the application's own visual identity to admin login, index, navigation, lists, filters, forms, messages and password/account screens: shared design tokens (colors, typography, spacing and controls), neutral or customer-configured identity, accessible contrast and responsive layouts. Provide a clear return to the main application and consistent attribution in the footer or About panel.
+- Prefer supported Django admin template overrides, static assets and AdminSite configuration. Reuse the application's shared stylesheet/tokens; avoid copying entire upstream templates or introducing an admin theme dependency without a justified need. Preserve native authentication, authorization, CSRF, form validation, accessibility, logout and administrative controls. Styling must never bypass permissions.
+- Honor customer branding settings in the admin where supported; provide safe neutral defaults and keep developer branding out of headers. Do not hardcode customer identity or require separate branding configuration for admin.
+- Verify default and custom branding, login and authenticated index/list/add/change forms, permission denial, keyboard/focus behavior, contrast, narrow and desktop layouts, and static assets in the deployed environment. Record actual automated and visual checks; do not claim unverified coverage.
+- Existing Django applications must add any gaps to the prioritized backlog and remediate them in scoped PRs without replacing working administration functionality. Non-Django products are not required to introduce Django admin.
+
 ## Release and PR acceptance checklist
 
 Record applicability, evidence and outstanding gaps for each item; do not assert success merely because a configuration file exists.
@@ -43,6 +53,7 @@ Record applicability, evidence and outstanding gaps for each item; do not assert
 - Verified tests for every advertised database engine and supported integration contract; migration/upgrade, restart persistence and backup/restore evidence.
 - Secure example configuration, secret handling, first-run setup and recovery; no unauthorized provider dependencies or default credentials.
 - Customer-controlled branding across relevant surfaces; no Mad Mallard identity in headers; actual license and developer attribution in footer/About; required upstream notices intact.
+- Django admin appearance acceptance criteria verified where applicable; record customer identity, screen coverage, accessibility, authorization and deployment asset evidence.
 - CI and smoke tests covering supported configurations; record actual platform/engine validation and limitations. Never claim unexecuted checks passed.
 - README, AGENTS, CONTRIBUTING, SPRINTS, BACKLOG and RELEASES aligned; track portability deficiencies in the prioritized backlog and block pilot/production release on unresolved applicable critical gates.
 
