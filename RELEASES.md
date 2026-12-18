@@ -17,3 +17,5 @@ Unreleased: prohibit application setup tokens and manual CLI owner bootstrap as 
 ## Code review gate
 
 Record final-head review evidence and disposition per [CODE_REVIEW.md](CODE_REVIEW.md) before release.
+
+Unreleased: mandatory Django admin appearance as a Sprint 0 and applicable release acceptance gate; see [policy](DEPLOYMENT_PORTABILITY.md#mandatory-django-administration-appearance).

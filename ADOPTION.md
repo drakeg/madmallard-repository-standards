@@ -30,3 +30,7 @@ Copy or merge [DEPLOYMENT_PORTABILITY.md](DEPLOYMENT_PORTABILITY.md) and the cor
 ## Code review adoption
 
 Merge [CODE_REVIEW.md](CODE_REVIEW.md) guidance into adopter AGENTS.md and PR templates through separate PRs; preserve existing CI and review protections.
+
+## Django admin adoption
+
+Audit existing Django admin screens against the [mandatory appearance standard](DEPLOYMENT_PORTABILITY.md#mandatory-django-administration-appearance). Record gaps and implement shared styling in independent adopter PRs; preserve native admin security and test deployed assets plus desktop and mobile layouts.

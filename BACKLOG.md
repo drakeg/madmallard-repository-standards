@@ -25,3 +25,6 @@ Audit existing web applications against token-free first-run owner setup, persis
 
 - P0: OpenCodeReview policy and template integration — implemented pending PR.
 - P1: Incremental adoption in existing repositories through scoped PRs — planned.
+
+- P0: Mandatory Django admin theme policy and templates — implemented pending PR.
+- P1: Audit and incrementally remediate existing Django administration interfaces — separate adopter PRs.

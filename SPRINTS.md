@@ -49,3 +49,7 @@ First-run owner standard: automatic browser onboarding with no operator-entered 
 ## Expedited increment — OpenCodeReview
 
 Goal: standardize pre-merge review without new paid dependencies. Acceptance: policy, agent templates, PR evidence and documented fallback; existing CI remains intact. Existing-repository rollout is separate.
+
+## Expedited increment — Django admin visual consistency
+
+Goal: make cohesive admin styling part of Sprint 0. Acceptance: canonical policy, agent/contributor templates, adoption and release guidance, PR checklist and backlog aligned. Existing applications adopt through separate PRs with visual and security checks.
