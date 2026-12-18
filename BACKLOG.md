@@ -21,5 +21,7 @@ Prioritization: P0 blocks usable safe adoption; P1 improves reliability/scale; P
 
 Development continuity policy: customer discovery and commercialization are optional parallel initiatives; never block existing ready engineering tasks on customer evidence. A finished Sprint or PR triggers selection of the next ready task within the authorized session.
 
+Audit existing web applications against token-free first-run owner setup, persistent initialization and normal login acceptance criteria.
+
 - P0: OpenCodeReview policy and template integration — implemented pending PR.
 - P1: Incremental adoption in existing repositories through scoped PRs — planned.
