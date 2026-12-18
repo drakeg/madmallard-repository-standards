@@ -69,3 +69,7 @@ Every interactive application must ship database-backed individual accounts, sec
 ## Pre-merge review
 
 Follow [CODE_REVIEW.md](CODE_REVIEW.md) for OpenCodeReview delegation, evidence and fallback requirements.
+
+## Mandatory Django admin theme
+
+Django applications using Django admin must follow the [central administration appearance standard](https://github.com/drakeg/madmallard-repository-standards/blob/main/DEPLOYMENT_PORTABILITY.md#mandatory-django-administration-appearance) from Sprint 0. Share the product's visual identity and customer branding across login and admin screens while preserving native permissions, security and accessibility. Include automated, desktop/mobile visual and deployed static-asset verification in acceptance criteria.
