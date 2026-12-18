@@ -18,3 +18,8 @@ Explain potential impact and how to revert.
 - Reviewed head SHA:
 - Review tool/mode (or documented fallback):
 - Findings, disposition and limitations:
+
+## Django administration (if applicable)
+- [ ] Shared application design tokens and neutral/customer branding across admin login and authenticated screens
+- [ ] Native permissions, authentication, CSRF and validation preserved
+- [ ] Desktop/mobile, accessibility and deployed static assets verified (record actual evidence or gaps)
