@@ -34,3 +34,7 @@ Merge [CODE_REVIEW.md](CODE_REVIEW.md) guidance into adopter AGENTS.md and PR te
 ## Django admin adoption
 
 Audit existing Django admin screens against the [mandatory appearance standard](DEPLOYMENT_PORTABILITY.md#mandatory-django-administration-appearance). Record gaps and implement shared styling in independent adopter PRs; preserve native admin security and test deployed assets plus desktop and mobile layouts.
+
+## Repository community setup
+
+Immediately after creating or adopting a Mad Mallard repository, enable GitHub Wiki, Discussions, and sponsorships. Use the verified `.github/FUNDING.yml` from this standards repository (GitHub Sponsors: `drakeg`; Buy Me a Coffee: `madmallards`). Preserve any explicitly approved project-specific funding configuration. Verify the settings using `gh repo view OWNER/REPO --json hasWikiEnabled,hasDiscussionsEnabled` and verify the funding file on the default branch. Enable Wiki and Discussions with `gh repo edit OWNER/REPO --enable-wiki --enable-discussions`; enable sponsorships in repository settings if necessary. Report any unavailable setting or permission failure; do not claim that a sponsor button is visible without verification. Complete community setup before handing off a new repository.
