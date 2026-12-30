@@ -28,3 +28,6 @@ Audit existing web applications against token-free first-run owner setup, persis
 
 - P0: Mandatory Django admin theme policy and templates — implemented pending PR.
 - P1: Audit and incrementally remediate existing Django administration interfaces — separate adopter PRs.
+
+- P0: Mandatory self-owned authentication policy and agent template — implemented pending PR.
+- P0: Audit existing projects for vendor authentication and migrate them — separate adopter PRs.

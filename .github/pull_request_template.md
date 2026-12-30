@@ -23,3 +23,6 @@ Explain potential impact and how to revert.
 - [ ] Shared application design tokens and neutral/customer branding across admin login and authenticated screens
 - [ ] Native permissions, authentication, CSRF and validation preserved
 - [ ] Desktop/mobile, accessibility and deployed static assets verified (record actual evidence or gaps)
+
+## Authentication (if applicable)
+- [ ] Uses the project's own authentication; no vendor authentication service or vendor-managed user tables
