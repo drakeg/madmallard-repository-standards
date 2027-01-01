@@ -40,3 +40,7 @@ Django applications using Django admin must follow the [central administration a
 ## Repository community setup
 
 Immediately after creating or adopting a Mad Mallard repository, enable GitHub Wiki, Discussions, and sponsorships. Use the verified `.github/FUNDING.yml` from this standards repository (GitHub Sponsors: `drakeg`; Buy Me a Coffee: `madmallards`). Preserve any explicitly approved project-specific funding configuration. Verify the settings using `gh repo view OWNER/REPO --json hasWikiEnabled,hasDiscussionsEnabled` and verify the funding file on the default branch. Enable Wiki and Discussions with `gh repo edit OWNER/REPO --enable-wiki --enable-discussions`; enable sponsorships in repository settings if necessary. Report any unavailable setting or permission failure; do not claim that a sponsor button is visible without verification. Complete community setup before handing off a new repository.
+
+## Paperclip agent contributions across projects
+
+Read [PAPERCLIP_GITHUB_FIRST.md](PAPERCLIP_GITHUB_FIRST.md). An agent deliverable requires a real namespaced Git branch, tested commit, pushed exact revision, open PR with CI, and current documentation. It must not be counted as finished solely through ticket comments or local-only files. The shared GitHub Actions publisher is an optional, reviewed repo adoption workflow, not authorization to expose credentials, skip branch protection, or merge failing checks.

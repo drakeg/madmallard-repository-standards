@@ -1,0 +1,46 @@
+name: Paperclip PR publisher (reusable)
+on:
+  workflow_call:
+    inputs:
+      branch:
+        required: true
+        type: string
+      expected_sha:
+        required: true
+        type: string
+      issue:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: read
+
+concurrency:
+  group: paperclip-publish-${{ github.repository }}-${{ inputs.branch }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Only trusted standards code is executed with the PR-writing token.
+      # The submitted agent branch is NEVER checked out or executed here.
+      - name: Checkout trusted publisher source
+        uses: actions/checkout@v7
+        with:
+          repository: drakeg/madmallard-repository-standards
+          ref: main
+          persist-credentials: false
+          path: standards
+      - name: Verify submitted agent revision and publish PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          AGENT_BRANCH: ${{ inputs.branch }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          TRACKING_ISSUE: ${{ inputs.issue }}
+          DEFAULT_BRANCH: main
+        run: python3 standards/scripts/publish_paperclip_pr.py
