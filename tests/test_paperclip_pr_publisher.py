@@ -73,7 +73,7 @@ class PublisherValidationTests(unittest.TestCase):
                         "files": [{"filename": "README.md"}]}
             return self.replies(endpoint, *rest)
         gh.side_effect = outdated
-        with self.assertRaisesRegex(ValueError, "current main"):
+        with self.assertRaisesRegex(ValueError, "current default branch"):
             publisher.verify()
 
     @patch.object(publisher, "gh")
