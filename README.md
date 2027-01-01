@@ -79,3 +79,7 @@ Follow [CODE_REVIEW.md](CODE_REVIEW.md) for OpenCodeReview delegation, evidence 
 ## Mandatory Django admin theme
 
 Django applications using Django admin must follow the [central administration appearance standard](https://github.com/drakeg/madmallard-repository-standards/blob/main/DEPLOYMENT_PORTABILITY.md#mandatory-django-administration-appearance) from Sprint 0. Share the product's visual identity and customer branding across login and admin screens while preserving native permissions, security and accessibility. Include automated, desktop/mobile visual and deployed static-asset verification in acceptance criteria.
+
+## GitHub-first autonomous Paperclip development
+
+The organization-wide [Paperclip GitHub-first standard](PAPERCLIP_GITHUB_FIRST.md) defines independent agent execution, exact-SHA GitHub-hosted PR publication, required CI, secrets policy and deployment placement. GitHub hosts code/PR/CI/static Pages; Vercel is for dynamic application hosting where warranted. The MacBook Pro is optional, not a required CI runner or PR proxy. This standard includes a reusable workflow, but an independent always-on Paperclip coordinator must still be provisioned and proven before retiring the local instance.
