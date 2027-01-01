@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+from urllib.parse import quote
 
 BRANCH_PATTERN = re.compile(r"paperclip/[a-z][a-z0-9-]{1,30}/[a-z0-9][a-z0-9-]{1,70}")
 SHA_PATTERN = re.compile(r"[0-9a-f]{40}")
@@ -26,12 +27,11 @@ def gh(*args: str) -> object:
     return json.loads(result.stdout)
 
 
-def verify() -> tuple[str, str, str, int, list[str]]:
+def verify() -> tuple[str, str, str, int, list[str], str]:
     repo = os.environ["REPOSITORY"]
     branch = os.environ["AGENT_BRANCH"]
     sha = os.environ["EXPECTED_SHA"]
     issue_raw = os.environ["TRACKING_ISSUE"]
-    base = os.environ.get("DEFAULT_BRANCH", "main")
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
         raise ValueError("Invalid repository")
     if not BRANCH_PATTERN.fullmatch(branch):
@@ -42,17 +42,18 @@ def verify() -> tuple[str, str, str, int, list[str]]:
         raise ValueError("Tracking GitHub issue number is required")
     issue = int(issue_raw)
     info = gh(f"repos/{repo}")
-    if info["default_branch"] != base:
-        raise ValueError("Unexpected default branch")
+    base = info["default_branch"]
+    if not isinstance(base, str) or not base or base.startswith("refs/"):
+        raise ValueError("Invalid repository default branch")
     source = gh(f"repos/{repo}/git/ref/heads/{branch}")
     if source["object"]["sha"] != sha:
         raise ValueError("Branch moved: refresh SHA and rerun")
     tracked = gh(f"repos/{repo}/issues/{issue}")
     if tracked["state"] != "open" or "pull_request" in tracked:
         raise ValueError("Tracking issue must be an open issue")
-    comparison = gh(f"repos/{repo}/compare/{base}...{sha}")
+    comparison = gh(f"repos/{repo}/compare/{quote(base, safe='')}...{sha}")
     if comparison["status"] != "ahead" or comparison["behind_by"] != 0:
-        raise ValueError("Agent branch must be based on current main and ahead of it")
+        raise ValueError("Agent branch must be based on current default branch and ahead of it")
     changes = [f["filename"] for f in comparison.get("files", [])]
     if not changes or len(changes) > 100 or comparison.get("files") is None:
         raise ValueError("Changeset missing or larger than safe review limit")
@@ -62,17 +63,17 @@ def verify() -> tuple[str, str, str, int, list[str]]:
         for p in changes
     ):
         raise ValueError("Privileged workflow, credential or environment changes need manual publication")
-    return repo, branch, sha, issue, changes
+    return repo, branch, sha, issue, changes, base
 
 
 def main() -> None:
-    repo, branch, sha, issue, files = verify()
+    repo, branch, sha, issue, files, base = verify()
     existing = gh(
         f"repos/{repo}/pulls",
         "--method", "GET",
         "-f", "state=open",
         "-f", f"head={repo.split('/')[0]}:{branch}",
-        "-f", "base=main",
+        "-f", f"base={base}",
     )
     if existing:
         pr = existing[0]
@@ -88,7 +89,7 @@ def main() -> None:
         "branch protection and release acceptance remain required. No automatic merge."
     )
     process = subprocess.run(
-        ["gh", "pr", "create", "--repo", repo, "--base", "main",
+        ["gh", "pr", "create", "--repo", repo, "--base", base,
          "--head", branch, "--title",
          f"test: Paperclip agent delivery (refs #{issue})",
          "--body", body],

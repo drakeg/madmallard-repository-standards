@@ -73,8 +73,21 @@ class PublisherValidationTests(unittest.TestCase):
                         "files": [{"filename": "README.md"}]}
             return self.replies(endpoint, *rest)
         gh.side_effect = outdated
-        with self.assertRaisesRegex(ValueError, "current main"):
+        with self.assertRaisesRegex(ValueError, "current default branch"):
             publisher.verify()
+
+    @patch.object(publisher, "gh")
+    def test_non_main_default_branch(self, gh):
+        def non_main(endpoint, *rest):
+            if endpoint == f"repos/{REPO}":
+                return {"default_branch": "feat/project-foundation"}
+            if "/compare/" in endpoint:
+                self.assertIn("feat%2Fproject-foundation", endpoint)
+                return {"status": "ahead", "behind_by": 0,
+                        "files": [{"filename": "app/feature.py"}]}
+            return self.replies(endpoint, *rest)
+        gh.side_effect = non_main
+        self.assertEqual(publisher.verify()[-1], "feat/project-foundation")
 
     @patch.object(publisher, "gh")
     def test_unapproved_branch_rejected(self, gh):

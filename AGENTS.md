@@ -57,3 +57,5 @@ Immediately after creating or adopting a Mad Mallard repository, enable GitHub W
 ## Mandatory GitHub-first Paperclip development (organization-wide)
 
 Follow [PAPERCLIP_GITHUB_FIRST.md](PAPERCLIP_GITHUB_FIRST.md) for every repository. GitHub hosts source, CI, issues, PRs and static Pages when appropriate; Vercel hosts dynamic apps/APIs when justified. Paperclip's normal engineering, committing, pushing, PR creation and coordinator must not depend on the owner's MacBook Pro. Require a real PR URL, CI evidence and an independently hosted agent runner before claiming migration success. The shared publisher is a GitHub Actions reusable workflow; never execute untrusted branch code with its PR-writing token. Never add paid hosting without authorization.
+
+For agent PR publication, the shared publisher must use the repository's *actual* default branch, even if not named `main` (e.g. `madmallard/stable` or `feat/project-foundation`). No hardcoded global base branch.
