@@ -42,5 +42,4 @@ jobs:
           AGENT_BRANCH: ${{ inputs.branch }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
           TRACKING_ISSUE: ${{ inputs.issue }}
-          DEFAULT_BRANCH: main
         run: python3 standards/scripts/publish_paperclip_pr.py
