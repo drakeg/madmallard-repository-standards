@@ -12,9 +12,9 @@ The owner's MacBook Pro is **optional**. It is not a required worker host, GitHu
 ## End-to-end agent contract
 
 1. Paperclip coordinator assigns a concrete engineering issue and acceptance criteria to an engineering agent, not IT/QA as a substitute.
-2. Independent runner fetches current `main`, respects `AGENTS.md`, uses an isolated `paperclip/<agent>/<task>` branch, implements and tests actual changes, and commits.
+2. Independent runner fetches current default branch, respects `AGENTS.md`, uses an isolated `paperclip/<agent>/<task>` branch, implements and tests actual changes, and commits.
 3. The runner authenticates to GitHub through a narrowly scoped GitHub App (preferred) or short-lived token. It pushes **only its namespaced branch**. Never commit or print tokens.
-4. The runner dispatches the caller repo's `paperclip-pr-publish.yml` workflow on `main` with branch, exact 40-character SHA, and a real open GitHub issue number. This workflow invokes central `paperclip-pr-publisher.yml` via `workflow_call`.
+4. The runner dispatches the caller repo's `paperclip-pr-publish.yml` workflow on the repository's default branch with branch, exact 40-character SHA, and a real open GitHub issue number. This workflow invokes central `paperclip-pr-publisher.yml` via `workflow_call`.
 5. The central GitHub-hosted workflow verifies repository, branch name, exact remote SHA, open issue, up-to-date base and change list; it creates a PR **without executing agent branch code**. CI checks run on PR with read-only permissions and no production secrets.
 6. Agent fixes failed checks via reviewable commits and pushes. Publish success is measured by a real PR URL, verified CI, reviewer disposition and updated SPRINTS/BACKLOG/RELEASES docs. Status notes, local-only commits, blocked tickets and branches without a PR are not deliveries.
 
@@ -54,7 +54,7 @@ jobs:
 
 Use a protected, reviewed release tag/commit SHA for the reusable workflow once proven, instead of mutable `@main`. Repository Settings → Actions → General must permit workflows to create pull requests. The publisher does not push commits or merge; branch protections and independent review still apply. Admins must grant only required permissions to the agent's GitHub identity. A token used to dispatch workflows requires Actions permission in addition to contents permission.
 
-**Never use `pull_request_target` to execute untrusted PR code with write privileges.** The reusable publisher checks out only the approved standards repository on `main`, not the agent branch. Workflow, environment, and secret-related changes require manual PR publication. No production Supabase/Vercel credentials are granted to agent test jobs.
+**Never use `pull_request_target` to execute untrusted PR code with write privileges.** The reusable publisher checks out only the approved standards repository on the repository's default branch, not the agent branch. Workflow, environment, and secret-related changes require manual PR publication. No production Supabase/Vercel credentials are granted to agent test jobs.
 
 ## Required proof before reporting migration complete
 
